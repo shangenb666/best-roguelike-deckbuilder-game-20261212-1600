@@ -88,3 +88,43 @@ Deterministic screenshot staging is built in: `?shot=title|combat|map|reward&see
 - Tech: single-file HTML/CSS/JS, WebAudio SFX, localStorage run history,
   no dependencies, no network
 - Screenshots: real headless-Chromium renders of `?shot=` scenes, unedited
+
+### Design notes
+
+Emberfall Deck is built around one promise: every enemy turn is
+readable before it happens. Intents are never hidden and never lie —
+an attack intent shows the exact number that will hit your block,
+a buff intent shows the strength it will gain, and a hex intent
+shows the status it will apply. That turns each combat turn into a
+small planning puzzle: spend energy on damage, on block, or on
+setup, knowing precisely what each choice costs.
+
+The card pool is deliberately small enough to learn in one run.
+31 cards means a draft choice is a real decision, not a lottery:
+every card you add dilutes the starters you still carry, and the
+shop's card-removal service exists because a lean 14-card deck
+beats a bloated 24-card one against the Ashen King. Upgrades are
+numbers, not new rules, so a campfire choice stays legible —
+heal now, or make one known card stronger forever.
+
+Thorns is the newest system and the clearest example of the
+design rule that every status must change a decision. Brand of
+Cinders and the Cinder Crown do not just deal damage back; they
+make multi-hit enemies — the Soot Hound, the Pyre Revenant —
+punish themselves for their own intent pattern, so a defensive
+deck can win by being attacked. Weak and Vulnerable work the
+same way: they are priced in exact percentages so the player can
+do the arithmetic the intent bubble invites.
+
+Ascension tiers exist because a roguelike run should be losable
+on purpose. A0 teaches the loop, A1 (Ashen) taxes your gold and
+thickens every enemy, and A2 (Inferno) starts you at 65 HP
+against stronger foes for a richer payout. The tier is chosen on
+the title screen and shown in the top bar all run, so a screenshot
+always says which game was being played.
+
+Run history closes the loop. The last eight finished runs —
+tier, floor reached, cards drafted, biggest hit — persist in
+localStorage and show on the title and end screens, because the
+genre's real progression is the player's memory of what killed
+them last time. Permadeath stays; the record of it stays too.
